@@ -9,11 +9,12 @@ public class TinyTrigger : MonoBehaviour
     private Light localLight;
     public bool toggle;
     private bool on = false;
+    public bool special;
     void Start()
     {
         localLight = gameObject.GetComponentInChildren<Light>();
         localLight.enabled = false;
-        manager = gameObject.GetComponentInParent<TriggerManager>();
+        manager = transform.parent.GetComponent<TriggerManager>();
     
     }
 
@@ -27,19 +28,19 @@ public class TinyTrigger : MonoBehaviour
                 if(on == false)
                 {
                     localLight.enabled = true;
-                    manager.RelayAffect(affectID, true);
+                    manager.RelayAffect(affectID, true, special);
                 }
                 else
                 {
                     localLight.enabled = false;
-                    manager.RelayAffect(affectID, false);
+                    manager.RelayAffect(affectID, false, special);
                 }
                 on = !on;
             }
             else
             {
                 localLight.enabled = true;
-                manager.RelayAffect(affectID, true);
+                manager.RelayAffect(affectID, true, special);
             }
             
         }
@@ -50,7 +51,7 @@ public class TinyTrigger : MonoBehaviour
         if (manager != null && affectID != 0 && toggle == false)
         {
             localLight.enabled = false;
-            manager.RelayAffect(affectID, false);
+            manager.RelayAffect(affectID, false, special);
         }
     }
 

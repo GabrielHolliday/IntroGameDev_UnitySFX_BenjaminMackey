@@ -9,26 +9,17 @@ public class TriggerManager : MonoBehaviour
 
  
 
-    public void RelayAffect(int affectID, bool enter)//stuff
+    public void RelayAffect(int affectID, bool enter, bool special)//stuff
     {
-        switch(affectID)
+        if ( special)
         {
-            case 1: //track1 play
-                Debug.Log("track1 playing");
-                break;
-            case 2: //track2 play
-                Debug.Log("track2 playing");
-                break;
-            case 3: //track3 play 
-                Debug.Log("track3 playing");
-                break;
-            case 4: //play/pause
-                Debug.Log("Play/Pause");
-                break;
-            case 5: //air horn
-                Debug.Log("airHorn");
-                break;
+            audioScript.Pause(enter);
         }
+        else
+        {
+            audioScript.setActive(affectID, enter);
+        }
+            
 
     }
     
